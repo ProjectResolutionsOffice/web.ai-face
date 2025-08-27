@@ -403,6 +403,29 @@ async function showResultScreenAndPredict(imageElement) {
         
         setupResultContainer(prediction);
         showScreen('result');
+
+        // 카카오 애드핏 광고 로드
+        // 광고 스크립트가 로드된 후에도 display:none 이면 광고가 노출되지 않습니다.
+        // 화면이 활성화된 후 스크립트를 다시 실행하여 문제를 해결합니다.
+        try {
+            if (typeof kakaoAd === 'undefined' || !kakaoAd.display) {
+                console.warn("kakaoAd 스크립트가 로드되지 않았거나 display 함수가 없습니다. 재로딩을 시도합니다.");
+                const adScript = document.createElement('script');
+                adScript.src = '//t1.daumcdn.net/kas/static/ba.min.js';
+                adScript.async = true;
+                adScript.setAttribute('charset', 'utf-8');
+                document.head.appendChild(adScript);
+                adScript.onload = () => {
+                    if (window.kakaoAd) {
+                        window.kakaoAd.display();
+                    }
+                };
+            } else {
+                window.kakaoAd.display();
+            }
+        } catch (e) {
+            console.error("Failed to load or display Kakao AdFit:", e);
+        }
 }
 
 // --- 궁합 테스트 관련 함수 ---
@@ -655,13 +678,29 @@ function showCoupleResultScreen() {
             <div class="bg-indigo-500 h-2.5 rounded-full" style="width: ${(p2Result.probability * 100).toFixed(1)}%"></div>
         </div>
     `;
-    alert(1)
     const resultTexts = getCoupleResultText(p1Result, p2Result);
     coupleMatchText.innerHTML = resultTexts.compatibility;
     couplePastLifeText.innerHTML = resultTexts.pastLife;
-    alert(2)
+
+    // --- 여기에 광고 스크립트를 동적으로 로드하는 코드를 추가합니다. ---
+    const adScript = document.createElement('script');
+    adScript.type = 'text/javascript';
+    adScript.src = '//t1.daumcdn.net/kas/static/ba.min.js';
+    adScript.async = true;
+
+    // 스크립트가 이미 로드되었는지 확인 후 추가
+    if (!document.querySelector('script[src="//t1.daumcdn.net/kas/static/ba.min.js"]')) {
+        document.head.appendChild(adScript);
+    }
+    
+    // 이 시점에서 광고 영역의 display 속성을 'none'에서 'block'으로 변경
+    const adArea = document.querySelector('.kakao_ad_area');
+    if (adArea) {
+        adArea.style.display = 'block';
+    }
+    // ------------------------------------------------------------------
+
     if (loadingUi) loadingUi.classList.add('hidden');
-    alert(3)
 }
 
 function resetTest() {
