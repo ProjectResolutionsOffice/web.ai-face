@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AI는 사진에서 무엇을 볼까 | AI 얼굴상 분석기</title>
+    <meta name="description" content="사진이 숫자로 바뀌는 과정, 신경망이 층마다 보는 것, Teachable Machine과 전이 학습, 확률의 뜻, AI 얼굴 분석이 못 하는 일을 쉽게 풀었어요.">
+    <meta name="theme-color" content="#eef1f4">
+    <link rel="canonical" href="https://pro-ai-face.netlify.app/how-ai-sees.html">
+
+    <meta property="og:title" content="AI는 사진에서 무엇을 볼까 | AI 얼굴상 분석기" />
+    <meta property="og:description" content="사진이 숫자로 바뀌는 과정, 신경망이 층마다 보는 것, Teachable Machine과 전이 학습, 확률의 뜻, AI 얼굴 분석이 못 하는 일을 쉽게 풀었어요." />
+    <meta property="og:image" content="https://pro-ai-face.netlify.app/icon/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://pro-ai-face.netlify.app/how-ai-sees.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="AI 얼굴상 분석기" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://pro-ai-face.netlify.app/icon/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+    <link rel="icon" href="icon/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="얼굴상 분석기">
+    <link rel="preload" href="fonts/black-han-sans-subset-2.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7755577807872579" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="page">
+        <nav class="site-nav" aria-label="사이트 메뉴">
+            <a class="site-logo" href="./"><img src="icon/Icon.png" alt="" width="36" height="36">얼굴상 분석기</a>
+            <ul class="site-links">
+                <li><a href="guide.html">유형 가이드</a></li>
+                <li><a href="about.html">소개</a></li>
+            </ul>
+        </nav>
+
+        <main class="prose">
+            <article>
+            <h1 class="page-title">AI는 사진에서 무엇을 볼까</h1>
+            <p class="intro">사진을 넣으면 몇 초 만에 테토인지 에겐인지 확률이 나와요. 그 사이에 폰 안에서 무슨 일이 일어나는지, 수식 없이 풀어 볼게요.</p>
+
+            <h2>사진은 숫자로 된 표예요</h2>
+            <p>컴퓨터에게 사진은 작은 점(픽셀)이 줄지어 있는 표예요. 점 하나하나는 빨강, 초록, 파랑이 얼마나 섞였는지를 0부터 255까지의 숫자 세 개로 가지고 있어요.</p>
+            <p>이 사이트의 모델은 사진을 가로세로 224칸으로 줄여서 받아요. 224 × 224개의 점에 색 숫자가 세 개씩이니, 사진 한 장은 15만 개가 넘는 숫자가 돼요. AI가 하는 일은 이 숫자 덩어리를 받아서 "테토, 에겐, 재검사" 세 칸에 점수를 나눠 주는 거예요.</p>
+
+            <h2>신경망은 층을 거치며 점점 큰 걸 봐요</h2>
+            <p>이미지를 다루는 신경망은 여러 층으로 되어 있어요. 앞쪽 층은 아주 작은 부분만 봐요. 여기는 밝고 저기는 어두운 경계, 가로선, 세로선, 기울어진 선 같은 것들이에요.</p>
+            <p>뒤로 갈수록 앞 층이 찾은 것들을 모아서 더 큰 모양을 알아봐요. 선이 모여 곡선과 모서리가 되고, 그게 모여 눈, 코, 입, 턱선 같은 부분이 되고, 마지막에는 얼굴 전체의 분위기 같은 걸 숫자로 요약해요. 사람이 "눈이 크다", "턱이 각졌다"를 규칙으로 알려 준 게 아니라, 많은 사진을 보면서 이런 단계를 스스로 익힌 거예요.</p>
+
+            <h2>Teachable Machine과 전이 학습</h2>
+            <p>이 사이트의 모델은 구글의 <strong>Teachable Machine</strong>으로 만들었어요. Teachable Machine은 처음부터 신경망을 학습시키지 않아요. 이미 아주 많은 사진으로 학습해서 사물의 생김새를 잘 구분하는 <strong>MobileNet</strong>이라는 신경망을 가져와, 그 위에 우리가 원하는 분류 몇 칸만 새로 붙여서 학습해요.</p>
+            <p>이렇게 이미 배운 지식을 빌려 새 문제를 푸는 걸 <strong>전이 학습</strong>이라고 해요. 선과 모양을 보는 능력은 이미 갖춰져 있으니, 마지막에 "이런 느낌이면 테토, 저런 느낌이면 에겐"만 배우면 돼요. 그래서 비교적 적은 사진으로도 모델을 만들 수 있고, 모델 크기도 폰에서 돌릴 만큼 작아요.</p>
+            <p>MobileNet은 이름처럼 휴대폰에서도 빠르게 돌아가도록 계산량을 줄인 구조예요. 이 사이트가 서버 없이 폰 브라우저 안에서 분석할 수 있는 것도 이 덕분이에요.</p>
+
+            <h2>확률은 '세 칸 중 어디에 더 가까운가'예요</h2>
+            <p>모델은 마지막에 세 칸의 점수를 더해서 100%가 되도록 나눠요. 테토 72%, 에겐 25%, 재검사 3%라면 "이 사진은 모델이 배운 세 가지 중 테토 쪽 사진과 가장 닮았다"는 뜻이에요.</p>
+            <p>여기서 오해하기 쉬운 점이 있어요. 72%가 "72%의 확률로 이 사람은 테토다"라는 뜻은 아니에요. 정답이 정해진 문제가 아니라서, 모델이 배운 사진들과 비교한 <strong>상대적인 닮음</strong>에 가까워요. 그래서 같은 사람도 사진이 바뀌면 숫자가 꽤 움직여요.</p>
+
+            <h2>조명과 각도가 왜 이렇게 중요할까</h2>
+            <p>모델은 얼굴 그 자체가 아니라 숫자로 된 표를 봐요. 조명이 바뀌면 숫자 전체가 바뀌어요. 그림자가 턱 아래에 생기면 턱선이 더 진해 보이고, 정면 조명이면 얼굴이 평평하고 부드러워 보여요. 사람 눈에는 같은 얼굴이어도 모델에게는 꽤 다른 입력이에요.</p>
+            <p>각도, 표정, 머리 모양, 배경도 마찬가지예요. 모델은 무엇이 얼굴의 본질이고 무엇이 우연인지 구분하지 못하고, 사진에 담긴 모든 것을 함께 봐요. 결과를 비교하고 싶다면 같은 장소, 같은 조명에서 찍는 게 좋아요. 자세한 요령은 <a href="photo-tips.html">사진 찍는 법</a>에 정리했어요.</p>
+
+            <h2>AI 얼굴 분석이 못 하는 것</h2>
+            <ul>
+                <li><strong>성격을 알 수 없어요.</strong> 모델이 보는 건 사진의 생김새뿐이에요. 테토상이라는 결과가 그 사람이 실제로 주도적이라는 뜻은 아니에요.</li>
+                <li><strong>배운 사진만큼만 알아요.</strong> 모델은 학습에 쓰인 사진들의 경향을 따라가요. 특정 나이대나 스타일의 사진이 적었다면 그런 사진에서는 결과가 덜 안정적일 수 있어요.</li>
+                <li><strong>틀려도 모른 척하지 않아요.</strong> 사진이 얼굴이 아니어도 모델은 세 칸 중 어딘가에 점수를 줘요. 그래서 이 사이트는 '재검사' 칸을 따로 두어, 판단하기 어려운 사진을 걸러 내요.</li>
+            </ul>
+
+            <h2>사진이 폰 밖으로 나가지 않는 이유</h2>
+            <p>이 사이트는 모델 파일을 브라우저로 내려받아 구글의 TensorFlow.js로 폰 안에서 계산해요. 사진을 서버로 보낼 필요가 없으니 저장될 일도 없어요. 처음 한 번 모델을 받는 시간이 걸리는 대신, 그다음부터는 인터넷이 느려도 분석이 빨라요. 더 자세한 내용은 <a href="about.html">서비스 소개</a>에 있어요.</p>
+            </article>
+
+            <div class="btn-row">
+                <a class="btn btn--ink" href="single-test.html">혼자 해보기</a>
+                <a class="btn btn--paper" href="couple-test.html">둘이 궁합 보기</a>
+            </div>
+
+            <h2>더 읽어보기</h2>
+            <ul class="read-list">
+                <li><a href="guide.html">얼굴상 유형 가이드</a></li>
+                <li><a href="love-style.html">테토와 에겐, 연애 스타일 비교</a></li>
+                <li><a href="photo-tips.html">결과가 바뀌는 이유와 사진 찍는 법</a></li>
+            </ul>
+        </main>
+
+        <footer class="site-foot">
+            <ul class="foot-links">
+                <li><a href="guide.html">유형 가이드</a></li>
+                <li><a href="about.html">서비스 소개</a></li>
+                <li><a href="privacy.html">개인정보처리방침</a></li>
+                <li><a href="about.html#contact">문의</a></li>
+            </ul>
+            <p>재미로 만든 서비스예요. 결과를 진지하게 받아들이지 마세요.</p>
+            <p>© 2025 PRO (ProjectResolutionsOffice)</p>
+        </footer>
+    </div>
+</body>
+
+</html>
