@@ -13,3 +13,6 @@
 
 /woman/*
   Cache-Control: public, max-age=86400
+
+/site.webmanifest
+  Content-Type: application/manifest+json
